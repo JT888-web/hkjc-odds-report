@@ -1,31 +1,32 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>12.16 跑馬地 · 早市賠率異動</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>賽馬日情報站</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b0d0c;--ink:#e9ecdf;--dim:#8b9388;--lime:#c8ff3d;--amber:#ffb347;--line:rgba(233,236,223,.14)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans TC',sans-serif;
- background-image:radial-gradient(1100px 500px at 85% -10%,rgba(200,255,61,.09),transparent 60%),radial-gradient(800px 400px at -10% 110%,rgba(255,179,71,.07),transparent 60%);}
-.wrap{max-width:1180px;margin:0 auto;padding:40px 24px 70px}
-header{border-bottom:1px solid var(--line);padding-bottom:22px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end}
+background-image:radial-gradient(1100px 500px at 85% -10%,rgba(200,255,61,.08),transparent 60%),radial-gradient(800px 400px at -10% 110%,rgba(255,179,71,.06),transparent 60%)}
+a{color:var(--lime)}
+nav{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;margin-bottom:16px}
+nav a{color:var(--dim);text-decoration:none;border-bottom:1px solid transparent}
+nav a:hover{color:var(--lime);border-color:var(--lime)}
+.wrap{max-width:1180px;margin:0 auto;padding:32px 24px 70px}
 .kick{font-family:'IBM Plex Mono',monospace;letter-spacing:.22em;font-size:11px;color:var(--lime);text-transform:uppercase}
-h1{font-family:'Noto Serif TC',serif;font-weight:900;font-size:clamp(32px,5vw,54px);margin:8px 0 4px;line-height:1.05}
-h1 small{display:block;font-size:14px;font-weight:600;color:var(--dim);letter-spacing:.08em;margin-top:10px}
-.stamp{font-family:'IBM Plex Mono',monospace;text-align:right;color:var(--amber);font-size:12px;line-height:1.7}
-.stamp b{display:block;font-size:30px;color:var(--lime);letter-spacing:-.02em}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0 8px}
-.stat{border:1px solid var(--line);padding:14px 16px;background:rgba(255,255,255,.02)}
-.stat .v{font-family:'IBM Plex Mono',monospace;font-size:30px;color:var(--lime)}
-.stat .l{font-size:12px;color:var(--dim);margin-top:2px}
-section{margin-top:44px}
-h2{font-family:'Noto Serif TC',serif;font-size:24px;margin:0 0 4px}
-.lede{color:var(--dim);font-size:13px;margin:0 0 16px}
+h1{font-family:'Noto Serif TC',serif;font-weight:900;font-size:clamp(30px,4.6vw,50px);margin:8px 0 4px;line-height:1.05}
+h1 small{display:block;font-size:14px;font-weight:600;color:var(--dim);letter-spacing:.06em;margin-top:10px}
+h2{font-family:'Noto Serif TC',serif;font-size:22px;margin:0 0 4px}
+.lede{color:var(--dim);font-size:13px;margin:0 0 14px}
+section{margin-top:40px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 6px}
+.chip{border:1px solid var(--line);padding:10px 16px;min-width:120px}
+.chip .v{font-family:'IBM Plex Mono',monospace;font-size:26px;color:var(--lime)}
+.chip .l{font-size:12px;color:var(--dim)}
 .tablewrap{overflow-x:auto;border:1px solid var(--line)}
 table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:900px}
-th{text-align:left;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--dim);font-weight:400;letter-spacing:.06em;padding:10px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{text-align:left;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--dim);font-weight:400;letter-spacing:.06em;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}
 td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
 tr:hover td{background:rgba(200,255,61,.05)}
 .num{font-family:'IBM Plex Mono',monospace;white-space:nowrap}
@@ -34,159 +35,20 @@ tr:hover td{background:rgba(200,255,61,.05)}
 .sub{display:block;font-size:11px;color:var(--dim);font-family:'IBM Plex Mono',monospace;margin-top:2px}
 .name{font-weight:600;white-space:nowrap}
 .form{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--dim);white-space:nowrap}
-.badge{display:inline-block;margin-left:6px;font-size:10px;font-family:'IBM Plex Mono',monospace;padding:1px 6px;border:1px solid var(--amber);color:var(--amber);border-radius:99px;vertical-align:1px}
-.spark svg{display:block}
-.notes{margin-top:34px;border:1px solid var(--line);padding:18px 20px;font-size:12.5px;color:var(--dim);line-height:1.9}
-.notes b{color:var(--ink)}
-footer{margin-top:26px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--dim);letter-spacing:.06em}
-@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
-</style></head><body><div class="wrap">
-<header>
- <div><div class="kick">HKJC · Happy Valley · 2026-12-16</div>
- <h1>早市賠率異動<span style="color:var(--lime)">.</span><small>12 月 15 日（開售日）獨贏賠率走勢 · 9 場 108 匹</small></h1></div>
- <div class="stamp"><b>12.16</b>資料：Google Sheet<br>44 個快照 · 每 30 分鐘</div>
-</header>
-<div class="stats">
- <div class="stat"><div class="v">17</div><div class="l">跌幅 ≥ 15% 的馬</div></div>
- <div class="stat"><div class="v">8</div><div class="l">近 6 仗無前三 · 賠率 ≤ 10</div></div>
- <div class="stat"><div class="v">3</div><div class="l">同時入兩榜</div></div>
- <div class="stat"><div class="v">-45.4%</div><div class="l">最大單日跌幅</div></div>
-</div>
-<section>
- <h2>① 早一天（12/15）賠率異常突降</h2>
- <p class="lede">基準 = 12/15 14:03（開盤雜訊過後）→ 收盤 23:33。跌幅 ≥ 15% 全列。</p>
- <div class="tablewrap"><table>
-  <thead><tr><th>#</th><th>場</th><th>號</th><th>馬名</th><th>14:03</th><th>23:33</th><th>跌幅</th><th>最大單步</th><th>走勢</th><th>6次近績</th></tr></thead>
-  <tbody><tr><td class="num">1</td><td class="num">3</td><td class="num">3</td>
-<td class="name">亞機拉<span class="badge">雙榜</span><span class="sub">黃寶妮 (-7) · 檔11</span></td>
-<td class="num">13</td><td class="num strong">7.1</td>
-<td class="num neg">-45.4%</td>
-<td class="num">-16.0%<span class="sub">18:03→18:33  10→8.4</span></td>
-<td class="spark"><svg viewBox="0 0 130 34" width="130" height="34"><polyline points="0.0,2.0 6.8,2.0 13.7,2.0 20.5,6.6 27.4,11.2 34.2,15.8 41.1,15.8 47.9,15.8 54.7,15.8 61.6,23.2 68.4,23.2 75.3,29.2 82.1,30.6 88.9,31.5 95.8,32.0 102.6,32.0 109.5,31.1 116.3,30.6 123.2,30.2 130.0,29.2" fill="none" stroke="#c8ff3d" stroke-width="1.6"/></svg></td><td class="form">9/6/8/13/10/11</td></tr><tr><td class="num">2</td><td class="num">6</td><td class="num">3</td>
-<td class="name">爆笑<span class="badge">雙榜</span><span class="sub">田泰安 · 檔8</span></td>
-<td class="num">18</td><td class="num strong">10</td>
-<td class="num neg">-44.4%</td>
-<td class="num">-47.8%<span class="sub">14:03→14:33  18→9.4</span></td>
-<td class="spark"><svg viewBox="0 0 130 34" width="130" height="34"><polyline points="0.0,2.0 6.8,32.0 13.7,30.3 20.5,29.9 27.4,29.9 34.2,29.9 41.1,26.4 47.9,26.4 54.7,22.9 61.6,19.4 68.4,19.4 75.3,19.4 82.1,19.4 88.9,19.4 95.8,19.4 102.6,22.9 109.5,19.4 116.3,22.9 123.2,29.9 130.0,29.9" fill="none" stroke="#c8ff3d" stroke-width="1.6"/></svg></td><td class="form">8/11/5/6/8/9</td></tr><tr><td class="num">3</td><td class="num">9</td><td class="num">2</td>
-<td class="name">福進<span class="sub">黃智弘 (-3) · 檔9</span></td>
-<td class="num">9</td><td class="num strong">5.4</td>
-<td class="num neg">-40.0%</td>
-<td class="num">-17.2%<span class="sub">22:33→23:03  6.4→5.3</span></td>
-<td class="spark"><svg viewBox="0 0 130 34" width="130" height="34"><polyline points="0.0,2.0 6.8,14.2 13.7,15.8 20.5,19.8 27.4,21.5 34.2,19.0 41.1,19.8 47.9,19.0 54.7,26.3 61.6,24.7 68.4,26.3 75.3,29.6 82.1,27.9 88.9,27.1 95.8,25.5 102.6,25.5 109.5,23.9 116.3,23.1 123.2,32.0 130.0,31.2" fill="none" stroke="#c8ff3d" stroke-width="1.6"/></svg></td><td class="form">8/3/1/1/1/6</td></tr><tr><td class="num">4</td><td class="num">1</td><td class="num">2</td>
-<td class="name">北極之錶<span class="sub">艾兆禮 · 檔4</span></td>
-<td class="num">7.8</td><td class="num strong">5.2</td>
-<td class="num neg">-33.3%</td>
-<td class="num">-9.2%<span class="sub">17:33→18:03  6.5→5.9</span></td>
-<td class="spark"><svg viewBox="0 0 130 34" width="130" height="34"><polyline points="0.0,2.0 6.8,9.8 13.7,14.2 20.5,16.4 27.4,16.4 34.2,17.6 41.1,17.6 47.9,16.4 54.7,23.1 61.6,23.1 68.4,26.4 75.3,26.4 82.1,27.6 88.9,28.7 95.8,32.0 102.6,32.0 109.5,32.0 116.3,32.0 123.2,30.9 130.0,30.9" fill="none" stroke="#c8ff3d" stroke-width="1.6"/></svg></td><td class="form">4/3/3/6/9/4</td></tr><tr><td class="num">5</td><td class="num">1</td><td class="num">8</td>
-<td class="name">多利神駒<span class="sub">奧爾民 · 檔7</span></td>
-<td class="num">15</td><td class="num strong">10</td>
-<td class="num neg">-33.3%</td>
-<td class="num">-13.3%<span class="sub">14:03→14:33  15→13</span></td>
-<td class="spark"><svg viewBox="0 0 130 34" width="130" height="34"><polyline points="0.0,2.0 6.8,14.0 13.7,14.0 20.5,14.0 27.4,20.0 34.2,20.0 41.1,26.0 47.9,26.0 54.7,20.0 61.6,26.0 68.4,20.0 75.3,20.0 82.1,20.0 88.9,20.0 95.8,26.0 102.6,26.0 109.5,26.0 116.3,26.0 123.2,32.0 130.0,32.0" fill="none" stroke="#c8ff3d" stroke-width="1.6"/></svg></td><td class="form">5/3/4/11/10/7</td></tr><tr><td class="num">6</td><td class="num">8</td><td class="num">1</td>
-<td class="name">穿甲金鷹<span class="sub">艾兆禮 · 檔11</span></td>
-<td class="num">20</td><td class="num strong">14</td>
-<td class="num neg">-30.0%</td>
-<td class="num">-15.0%<span class="sub">14:03→14:33  20→17</span></td>
-<td class="spark"><svg viewBox="0 0 130 34" width="130" height="34"><polyline points="0.0,2.0 6.8,17.0 13.7,17.0 20.5,17.0 27.4,27.0 34.2,27.0 41.1,27.0 47.9,27.0 54.7,27.0 61.6,27.0 68.4,32.0 75.3,32.0 82.1,32.0 88.9,27.0 95.8,27.0 102.6,32.0 109.5,32.0 116.3,32.0 123.2,32.0 130.0,32.0" fill="none" stroke="#c8ff3d" stroke-width="1.6"/></svg></td><td class="form">12/11/8/5/1/1</td></tr><tr><td class="num">7</td><td class="num">4</td><td class="num">2</td>
-<td class="name">本領多好<span class="sub">希威森 · 檔2</span></td>
-<td class="num">25</td><td class="num strong">18</td>
-<td class="num neg">-28.0%</td>
-<td class="num">-48.0%<span class="sub">14:03→14:33  25→13</span></td>
-<td class="spark"><svg viewBox="0 0 130 34" width="130" height="34"><polyline points="0.0,2.0 6.8,32.0 13.7,29.5 20.5,32.0 27.4,27.0 34.2,27.0 41.1,27.0 47.9,24.5 54.7,24.5 61.6,22.0 68.4,22.0 75.3,19.5 82.1,19.5 88.9,17.0 95.8,22.0 102.6,22.0 109.5,22.0 116.3,19.5 123.2,19.5 130.0,19.5" fill="none" stroke="#c8ff3d" stroke-width="1.6"/></svg></td><td class="form">13/9/10/6/12/6</td></tr><tr><td class="num">8</td><td class="num">2</td><td class="num">6</td>
-<td class="name">喆喆友福<span class="sub">黎應揚 · 檔12</span></td>
-<td class="num">15</td><td class="num strong">11</td>
-<td class="num neg">-26.7%</td>
-<td class="num">-15.4%<span class="sub">23:03→23:33  13→11</span></td>
-<td class="spark"><svg viewBox="0 0 130 34" width="130" height="34"><polyline points="0.0,2.0 6.8,9.5 13.7,9.5 20.5,17.0 27.4,9.5 34.2,9.5 41.1,9.5 47.9,17.0 54.7,9.5 61.6,17.0 68.4,9.5 75.3,9.5 82.1,9.5 88.9,9.5 95.8,2.0 102.6,2.0 109.5,9.5 116.3,9.5 123.2,17.0 130.0,32.0" fill="none" stroke="#c8ff3d" stroke-width="1.6"/></svg></td><td class="form">8/4/2/9/8/5</td></tr><tr><td class="num">9</td><td class="num">2</td><td class="num">8</td>
-<td class="name">精算奕然<span class="sub">紀仁安 · 檔1</span></td>
-<td class="num">20</td><td class="num strong">15</td>
-<td class="num neg">-25.0%</td>
-<td class="num">-10.5%<span class="sub">14:33→15:03  19→17</span></td>
-<td class="spark"><svg viewBox="0 0 130 34" width="130" height="34"><polyline points="0.0,2.0 6.8,8.0 13.7,20.0 20.5,26.0 27.4,26.0 34.2,26.0 41.1,20.0 47.9,26.0 54.7,20.0 61.6,20.0 68.4,20.0 75.3,20.0 82.1,20.0 88.9,20.0 95.8,20.0 102.6,26.0 109.5,26.0 116.3,26.0 123.2,32.0 130.0,32.0" fill="none" stroke="#c8ff3d" stroke-width="1.6"/></svg></td><td class="form">11/11/9/7/8/12</td></tr><tr><td class="num">10</td><td class="num">5</td><td class="num">3</td>
-<td class="name">銳不可當<span class="sub">黃智弘 (-3) · 檔5</span></td>
-<td class="num">11</td><td class="num strong">8.6</td>
-<td class="num neg">-21.8%</td>
-<td class="num">-17.3%<span class="sub">14:03→14:33  11→9.1</span></td>
-<td class="spark"><svg viewBox="0 0 130 34" width="130" height="34"><polyline points="0.0,2.0 6.8,25.8 13.7,19.5 20.5,19.5 27.4,23.2 34.2,22.0 41.1,20.7 47.9,20.7 54.7,19.5 61.6,17.0 68.4,17.0 75.3,14.5 82.1,14.5 88.9,17.0 95.8,17.0 102.6,17.0 109.5,17.0 116.3,18.3 123.2,32.0 130.0,32.0" fill="none" stroke="#c8ff3d" stroke-width="1.6"/></svg></td><td class="form">8/2/6/6</td></tr><tr><td class="num">11</td><td class="num">4</td><td class="num">9</td>
-<td class="name">領航天子<span class="sub">梁家俊 · 檔3</span></td>
-<td class="num">14</td><td class="num strong">11</td>
-<td class="num neg">-21.4%</td>
-<td class="num">-15.4%<span class="sub">22:03→22:33  13→11</span></td>
-<td class="spark"><svg viewBox="0 0 130 34" width="130" height="34"><polyline points="0.0,9.5 6.8,24.5 13.7,17.0 20.5,17.0 27.4,17.0 34.2,9.5 41.1,17.0 47.9,9.5 54.7,9.5 61.6,2.0 68.4,2.0 75.3,9.5 82.1,17.0 88.9,9.5 95.8,9.5 102.6,17.0 109.5,17.0 116.3,32.0 123.2,32.0 130.0,32.0" fill="none" stroke="#c8ff3d" stroke-width="1.6"/></svg></td><td class="form">10/3/5/7/6/4</td></tr><tr><td class="num">12</td><td class="num">9</td><td class="num">9</td>
-<td class="name">賢知友您<span class="sub">艾兆禮 · 檔7</span></td>
-<td class="num">19</td><td class="num strong">15</td>
-<td class="num neg">-21.1%</td>
-<td class="num">-14.3%<span class="sub">16:33→17:03  21→18</span></td>
-<td class="spark"><svg viewBox="0 0 130 34" width="130" height="34"><polyline points="0.0,10.6 6.8,2.0 13.7,2.0 20.5,2.0 27.4,2.0 34.2,2.0 41.1,14.9 47.9,19.1 54.7,23.4 61.6,23.4 68.4,23.4 75.3,23.4 82.1,23.4 88.9,23.4 95.8,23.4 102.6,27.7 109.5,23.4 116.3,32.0 123.2,27.7 130.0,27.7" fill="none" stroke="#c8ff3d" stroke-width="1.6"/></svg></td><td class="form">10/1/14/1/10/5</td></tr><tr><td class="num">13</td><td class="num">4</td><td class="num">12</td>
-<td class="name">瑞祺威楓<span class="sub">田泰安 · 檔8</span></td>
-<td class="num">11</td><td class="num strong">8.7</td>
-<td class="num neg">-20.9%</td>
-<td class="num">-10.2%<span class="sub">18:33→19:03  9.8→8.8</span></td>
-<td class="spark"><svg viewBox="0 0 130 34" width="130" height="34"><polyline points="0.0,2.0 6.8,2.0 13.7,2.0 20.5,2.0 27.4,13.5 34.2,15.8 41.1,14.7 47.9,13.5 54.7,15.8 61.6,15.8 68.4,27.4 75.3,25.1 82.1,27.4 88.9,32.0 95.8,30.8 102.6,32.0 109.5,28.5 116.3,29.7 123.2,28.5 130.0,28.5" fill="none" stroke="#c8ff3d" stroke-width="1.6"/></svg></td><td class="form">7/2/5/3/7/6</td></tr><tr><td class="num">14</td><td class="num">8</td><td class="num">6</td>
-<td class="name">相映紅<span class="badge">雙榜</span><span class="sub">黎應揚 · 檔4</span></td>
-<td class="num">8.9</td><td class="num strong">7.1</td>
-<td class="num neg">-20.2%</td>
-<td class="num">-11.3%<span class="sub">19:03→19:33  7.1→6.3</span></td>
-<td class="spark"><svg viewBox="0 0 130 34" width="130" height="34"><polyline points="0.0,2.0 6.8,11.2 13.7,11.2 20.5,15.8 27.4,12.4 34.2,15.8 41.1,17.0 47.9,26.2 54.7,25.1 61.6,21.6 68.4,22.8 75.3,32.0 82.1,29.7 88.9,26.2 95.8,25.1 102.6,25.1 109.5,25.1 116.3,25.1 123.2,22.8 130.0,22.8" fill="none" stroke="#c8ff3d" stroke-width="1.6"/></svg></td><td class="form">8/6/10/10/9/8</td></tr><tr><td class="num">15</td><td class="num">5</td><td class="num">6</td>
-<td class="name">勝於藍<span class="sub">艾道拿 · 檔3</span></td>
-<td class="num">15</td><td class="num strong">12</td>
-<td class="num neg">-20.0%</td>
-<td class="num">-18.8%<span class="sub">19:03→19:33  16→13</span></td>
-<td class="spark"><svg viewBox="0 0 130 34" width="130" height="34"><polyline points="0.0,12.0 6.8,7.0 13.7,2.0 20.5,2.0 27.4,7.0 34.2,2.0 41.1,12.0 47.9,12.0 54.7,7.0 61.6,7.0 68.4,7.0 75.3,22.0 82.1,27.0 88.9,27.0 95.8,32.0 102.6,32.0 109.5,32.0 116.3,32.0 123.2,32.0 130.0,27.0" fill="none" stroke="#c8ff3d" stroke-width="1.6"/></svg></td><td class="form">10/3/7/8/11/14</td></tr><tr><td class="num">16</td><td class="num">6</td><td class="num">6</td>
-<td class="name">大文豪<span class="sub">黎應揚 · 檔10</span></td>
-<td class="num">5.5</td><td class="num strong">4.6</td>
-<td class="num neg">-16.4%</td>
-<td class="num">-25.9%<span class="sub">17:33→18:03  5.4→4</span></td>
-<td class="spark"><svg viewBox="0 0 130 34" width="130" height="34"><polyline points="0.0,2.0 6.8,6.0 13.7,10.0 20.5,8.0 27.4,6.0 34.2,4.0 41.1,4.0 47.9,4.0 54.7,32.0 61.6,28.0 68.4,26.0 75.3,24.0 82.1,22.0 88.9,20.0 95.8,18.0 102.6,16.0 109.5,26.0 116.3,26.0 123.2,22.0 130.0,20.0" fill="none" stroke="#c8ff3d" stroke-width="1.6"/></svg></td><td class="form">4/5/3/8/9/9</td></tr><tr><td class="num">17</td><td class="num">7</td><td class="num">7</td>
-<td class="name">天福<span class="sub">紀仁安 · 檔9</span></td>
-<td class="num">7.2</td><td class="num strong">6.1</td>
-<td class="num neg">-15.3%</td>
-<td class="num">-5.8%<span class="sub">15:03→15:33  6.9→6.5</span></td>
-<td class="spark"><svg viewBox="0 0 130 34" width="130" height="34"><polyline points="0.0,2.0 6.8,7.0 13.7,7.0 20.5,13.7 27.4,18.7 34.2,17.0 41.1,15.3 47.9,20.3 54.7,23.7 61.6,27.0 68.4,28.7 75.3,32.0 82.1,28.7 88.9,27.0 95.8,25.3 102.6,22.0 109.5,17.0 116.3,18.7 123.2,20.3 130.0,20.3" fill="none" stroke="#c8ff3d" stroke-width="1.6"/></svg></td><td class="form">6/2/12/5/4/11</td></tr></tbody></table></div>
-</section>
-<section>
- <h2>② 冇乜往績，但早一晚賠率很低</h2>
- <p class="lede">條件：近 6 仗從未入過前三（top3 = 0），而 12/15 收市獨贏賠率 ≤ 10。</p>
- <div class="tablewrap"><table>
-  <thead><tr><th>#</th><th>場</th><th>號</th><th>馬名</th><th>12/15 賠率</th><th>6次近績</th><th>平均名次</th><th>最佳</th><th>前三次數</th><th>當日跌幅</th></tr></thead>
-  <tbody><tr><td class="num">1</td><td class="num">5</td><td class="num">2</td>
-<td class="name">黃金大亨<span class="sub">杜苑欣 · 檔4</span></td>
-<td class="num strong">6.7</td><td class="form">6/7/5/6/9/11</td>
-<td class="num">7.3</td><td class="num">5</td>
-<td class="num">0</td><td class="num ">+6.3%</td></tr><tr><td class="num">2</td><td class="num">3</td><td class="num">3</td>
-<td class="name">亞機拉<span class="badge">雙榜</span><span class="sub">黃寶妮 (-7) · 檔11</span></td>
-<td class="num strong">7.1</td><td class="form">9/6/8/13/10/11</td>
-<td class="num">9.5</td><td class="num">6</td>
-<td class="num">0</td><td class="num neg">-45.4%</td></tr><tr><td class="num">3</td><td class="num">8</td><td class="num">6</td>
-<td class="name">相映紅<span class="badge">雙榜</span><span class="sub">黎應揚 · 檔4</span></td>
-<td class="num strong">7.1</td><td class="form">8/6/10/10/9/8</td>
-<td class="num">8.5</td><td class="num">6</td>
-<td class="num">0</td><td class="num neg">-20.2%</td></tr><tr><td class="num">4</td><td class="num">3</td><td class="num">2</td>
-<td class="name">星火燎原<span class="sub">巫顯東 (-2) · 檔2</span></td>
-<td class="num strong">8.9</td><td class="form">9/8/9/13/11/11</td>
-<td class="num">10.2</td><td class="num">8</td>
-<td class="num">0</td><td class="num ">+29.0%</td></tr><tr><td class="num">5</td><td class="num">7</td><td class="num">5</td>
-<td class="name">沐風凜凜<span class="sub">梁家俊 · 檔8</span></td>
-<td class="num strong">9.1</td><td class="form">6</td>
-<td class="num">6.0</td><td class="num">6</td>
-<td class="num">0</td><td class="num neg">-6.2%</td></tr><tr><td class="num">6</td><td class="num">8</td><td class="num">10</td>
-<td class="name">健康波<span class="sub">蔡明紹 · 檔6</span></td>
-<td class="num strong">9.7</td><td class="form">7/12</td>
-<td class="num">9.5</td><td class="num">7</td>
-<td class="num">0</td><td class="num neg">-11.8%</td></tr><tr><td class="num">7</td><td class="num">4</td><td class="num">10</td>
-<td class="name">晉步贏<span class="sub">何澤堯 · 檔1</span></td>
-<td class="num strong">10</td><td class="form">4/6/7/8/6/11</td>
-<td class="num">7.0</td><td class="num">4</td>
-<td class="num">0</td><td class="num ">+12.4%</td></tr><tr><td class="num">8</td><td class="num">6</td><td class="num">3</td>
-<td class="name">爆笑<span class="badge">雙榜</span><span class="sub">田泰安 · 檔8</span></td>
-<td class="num strong">10</td><td class="form">8/11/5/6/8/9</td>
-<td class="num">7.8</td><td class="num">5</td>
-<td class="num">0</td><td class="num neg">-44.4%</td></tr></tbody></table></div>
-</section>
-<div class="notes">
- <b>方法：</b>數據來自每 30 分鐘一次嘅 Google Sheet 快照（12/15 12:03 – 12/16 09:33，共 44 個時間點）。<br>
- <b>為何由 14:03 起計：</b>12:03–13:03 頭三個快照見 1.0、1.6 之類未成形開盤價，屬雜訊，已剔除。<br>
- <b>注意：</b>賠率只反映同注池嘅資金分佈，唔等於「有人偷買」；升跌可以係開盤調整、消息、退出馬等因素。本頁只係數據觀察，唔構成投注建議。
-</div>
-<footer>source: Google Sheet「賽馬賠率快照」 · generated 2026-12-16 HKT</footer>
+.tag{display:inline-block;margin:0 4px 2px 0;font-size:10.5px;font-family:'IBM Plex Mono',monospace;padding:1px 6px;border:1px solid var(--amber);color:var(--amber);border-radius:99px;white-space:nowrap}
+.tag.g{border-color:var(--lime);color:var(--lime)}
+.notes{margin-top:30px;border:1px solid var(--line);padding:16px 20px;font-size:12.5px;color:var(--dim);line-height:1.9}
+footer{margin-top:24px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--dim);letter-spacing:.06em}
+.linklist{list-style:none;padding:0;margin:0;font-size:15px;line-height:2.1}
+.linklist a{text-decoration:none;border-bottom:1px solid rgba(200,255,61,.35)}
+.datecard{border:1px solid var(--line);padding:18px 20px;margin-bottom:14px}
+@media(max-width:720px){.chips{display:grid;grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body><div class="wrap">
+<div class="kick">HKJC · Race Day Intel</div>
+<h1>賽馬日情報站<span style="color:var(--lime)">.</span>
+<small>賠率每小時報告 · 賽馬分析模型 · 馬評報告</small></h1>
+<p class="lede">每小時自動更新；旧報告全部留底。</p>
+<div class="datecard"><h2>2026-12-16</h2><ul class="linklist"><li><a href="odds/2026-12-16/index.html">賠率每小時報告（2 份）</a></li><li><a href="odds/2026-12-16/1016.html">最新：10:16 賠率走勢</a></li></ul></div>
+<footer>generated 2026-12-16 10:59 HKT</footer>
 </div></body></html>
